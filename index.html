@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verb Classification Drill — Meaning, Rules & Exceptions</title>
+<meta name="description" content="Step-by-step Japanese verb drill: determine meaning, identify irregulars, check phonetic endings, and classify as Ichidan or Godan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F4EE;
+    --card: #FFFFFF;
+    --ink: #22242A;
+    --ink-soft: #6B6E78;
+    --indigo: #2E4A6B;
+    --indigo-deep: #1E3752;
+    --indigo-wash: #E8EDF4;
+    --moss: #3F7048;
+    --moss-wash: #E9F1E9;
+    --vermilion: #B5432E;
+    --vermilion-wash: #F7E9E5;
+    --line: #DDD9CE;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14161C;
+      --card: #1D2027;
+      --ink: #E8E6DF;
+      --ink-soft: #9A9DA6;
+      --indigo: #7FA3CC;
+      --indigo-deep: #A8C4E4;
+      --indigo-wash: #232C3A;
+      --moss: #8DBB92;
+      --moss-wash: #21301F;
+      --vermilion: #E08A76;
+      --vermilion-wash: #3A241E;
+      --line: #33363E;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Zen Kaku Gothic New', system-ui, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 48px;
+  }
+  main { width: 100%; max-width: 500px; }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  header h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  header .sub { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase; text-align: right; }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- stage rail ---- */
+  .rail { display: flex; gap: 6px; margin-bottom: 14px; }
+  .rail div {
+    flex: 1; height: 3px; background: var(--line); border-radius: 2px;
+    position: relative; transition: background 0.25s;
+  }
+  .rail div.on { background: var(--indigo); }
+  .rail div.done { background: var(--moss); }
+  .rail span {
+    position: absolute; top: 8px; left: 0;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .rail { margin-bottom: 28px; }
+
+  .stage {
+    background: transparent;
+    border: none;
+    border-left: 3px solid var(--indigo);
+    border-radius: 0;
+    padding: 2px 20px 2px 16px;
+    position: relative;
+    margin-bottom: 22px;
+  }
+  .stage::before {
+    content: attr(data-mark);
+    position: absolute;
+    top: 0;
+    right: 0;
+    writing-mode: vertical-rl;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--ink-soft);
+    opacity: 0.5;
+  }
+  .eng {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.35;
+    padding-right: 28px;
+    margin-bottom: 5px;
+    color: var(--indigo-deep);
+  }
+  .engnote { font-size: 14px; color: var(--ink-soft); font-weight: 500; }
+
+  /* ---- choice buttons ---- */
+  .options { display: grid; gap: 10px; }
+  .options button {
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    padding: 14px 16px;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--indigo);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.06s;
+    line-height: 1.45;
+  }
+  .options button b {
+    font-family: 'Shippori Mincho', serif;
+    display: block; font-size: 19px; margin-bottom: 2px;
+    color: var(--indigo-deep);
+  }
+  .options button small { display: block; color: var(--ink-soft); font-size: 13px; }
+  .options button:hover:not(:disabled) { border-color: var(--indigo); background: var(--indigo-wash); }
+  .options button:active:not(:disabled) { transform: scale(0.99); }
+  .options button:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+  .options button:disabled { cursor: default; opacity: 0.7; }
+  .options button.correct { background: var(--moss-wash) !important; border-color: var(--moss) !important; opacity: 1; }
+  .options button.correct b, .options button.correct small { color: var(--moss); }
+  .options button.wrong { background: var(--vermilion-wash) !important; border-color: var(--vermilion) !important; opacity: 1; }
+  .options button.wrong b, .options button.wrong small { color: var(--vermilion); }
+
+  .feedback { min-height: 48px; font-size: 14px; padding: 8px 2px; margin-top: 8px; }
+  .feedback .verdict { font-weight: 700; }
+  .feedback .verdict.good { color: var(--moss); }
+  .feedback .verdict.bad { color: var(--vermilion); }
+  .feedback .hint { color: var(--ink-soft); }
+
+  .primary {
+    font: inherit; font-size: 15px; font-weight: 500;
+    width: 100%; padding: 12px;
+    background: var(--indigo); color: var(--paper);
+    border: none; border-radius: var(--radius);
+    cursor: pointer; transition: filter 0.15s, transform 0.06s;
+  }
+  @media (prefers-color-scheme: dark) { .primary { color: #14161C; } }
+  .primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .primary:active:not(:disabled) { transform: scale(0.99); }
+  .primary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .primary:disabled { opacity: 0.4; cursor: default; }
+
+  .hidden { display: none !important; }
+
+  .results { text-align: center; padding: 8px 0 4px; }
+  .results .big {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 40px; font-weight: 700; color: var(--indigo-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .results .msg { font-size: 14px; color: var(--ink-soft); margin: 6px 0 4px; }
+  .results .best { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .misslist { text-align: left; margin: 0 0 16px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .misslist li { padding: 10px 2px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .misslist .ja { font-family: 'Shippori Mincho', serif; font-size: 17px; color: var(--vermilion); }
+  .misslist .en { color: var(--ink-soft); font-size: 13px; }
+  footer { margin-top: auto; padding-top: 32px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>動詞の分類</h1>
+    <span class="sub">Verb Groups<br>&amp; Meanings</span>
+  </header>
+
+  <div class="meta">
+    <span id="progress">Verb 1 of 22</span>
+    <span><span id="streak">0</span> streak · <span id="score">0</span> pts</span>
+  </div>
+
+  <div class="rail">
+    <div id="rail1"><span>1 · Mean</span></div>
+    <div id="rail2"><span>2 · Spec</span></div>
+    <div id="rail3"><span>3 · Sound</span></div>
+    <div id="rail4"><span>4 · Type</span></div>
+  </div>
+
+  <div class="stage" id="stage" data-mark="意味">
+    <div class="eng" id="verbTarget">行く (いく)</div>
+    <div class="engnote" id="verbPrompt">What is the meaning of this verb?</div>
+  </div>
+
+  <div class="options" id="options"></div>
+
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <button class="primary hidden" id="nextBtn">Next</button>
+
+  <div class="results hidden" id="results">
+    <div class="big" id="finalScore"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div class="best" id="bestScore"></div>
+    <ul class="misslist" id="missList"></ul>
+    <button class="primary" id="againBtn">Play again</button>
+  </div>
+
+  <footer>Find the meaning, check for irregulars, look at the phonetic ending, and deduce the verb group!</footer>
+</main>
+
+<script>
+/* ------------------------------------------------------------------
+   Verb Data Based on Quizlet List (Locations excluded)
+   spec: is it a special/irregular verb (kuru/suru)
+   eiru: does it end in an ~eる or ~iる sound before the final る?
+   group: ichidan, godan, or irregular
+------------------------------------------------------------------ */
+const VERBS = [
+  { kan: "行く", fur: "いく", mean: "to go", spec: false, eiru: false, group: "godan", h_ph3: "Ends in 'ku'", h_ph4: "Regular godan verb." },
+  { kan: "来る", fur: "くる", mean: "to come", spec: true, eiru: null, group: "irregular", h_ph2: "Yes! 'Kuru' is one of the two main irregular verbs." },
+  { kan: "帰る", fur: "かえる", mean: "to return / go home", spec: false, eiru: true, group: "godan", h_ph3: "ka-e-ru (Ends in e-ru)", h_ph4: "Exception! It ends in ~eru, but it behaves like a Godan verb!" },
+  { kan: "食べる", fur: "たべる", mean: "to eat", spec: false, eiru: true, group: "ichidan", h_ph3: "ta-be-ru (Ends in e-ru)", h_ph4: "Regular ~eru ending, so it's Ichidan." },
+  { kan: "飲む", fur: "のむ", mean: "to drink", spec: false, eiru: false, group: "godan", h_ph3: "Ends in 'mu'", h_ph4: "Regular godan verb." },
+  { kan: "見る", fur: "みる", mean: "to see / watch", spec: false, eiru: true, group: "ichidan", h_ph3: "m-i-ru (Ends in i-ru)", h_ph4: "Regular ~iru ending, so it's Ichidan." },
+  { kan: "聞く", fur: "きく", mean: "to listen / ask", spec: false, eiru: false, group: "godan", h_ph3: "Ends in 'ku'", h_ph4: "Regular godan verb." },
+  { kan: "話す", fur: "はなす", mean: "to speak / talk", spec: false, eiru: false, group: "godan", h_ph3: "Ends in 'su'", h_ph4: "Regular godan verb." },
+  { kan: "言う", fur: "いう", mean: "to say", spec: false, eiru: false, group: "godan", h_ph3: "Ends in 'u'", h_ph4: "Regular godan verb." },
+  { kan: "読む", fur: "よむ", mean: "to read", spec: false, eiru: false, group: "godan", h_ph3: "Ends in 'mu'", h_ph4: "Regular godan verb." },
+  { kan: "書く", fur: "かく", mean: "to write", spec: false, eiru: false, group: "godan", h_ph3: "Ends in 'ku'", h_ph4: "Regular godan verb." },
+  { kan: "する", fur: "する", mean: "to do", spec: true, eiru: null, group: "irregular", h_ph2: "Yes! 'Suru' is one of the two main irregular verbs." },
+  { kan: "なる", fur: "なる", mean: "to become", spec: false, eiru: false, group: "godan", h_ph3: "na-ru (Ends in a-ru, not e/i-ru)", h_ph4: "Since it doesn't end in e/i-ru, it must be Godan." },
+  { kan: "ある", fur: "ある", mean: "to exist (things)", spec: false, eiru: false, group: "godan", h_ph3: "a-ru (Ends in a-ru)", h_ph4: "Since it doesn't end in e/i-ru, it must be Godan." },
+  { kan: "いる", fur: "いる", mean: "to exist (people/animals)", spec: false, eiru: true, group: "ichidan", h_ph3: "i-ru (Ends in i-ru)", h_ph4: "Regular ~iru ending, so it's Ichidan." },
+  { kan: "買う", fur: "かう", mean: "to buy", spec: false, eiru: false, group: "godan", h_ph3: "Ends in 'u'", h_ph4: "Regular godan verb." },
+  { kan: "売る", fur: "うる", mean: "to sell", spec: false, eiru: false, group: "godan", h_ph3: "u-ru (Ends in u-ru)", h_ph4: "Since it doesn't end in e/i-ru, it must be Godan." },
+  { kan: "待つ", fur: "まつ", mean: "to wait", spec: false, eiru: false, group: "godan", h_ph3: "Ends in 'tsu'", h_ph4: "Regular godan verb." },
+  { kan: "会う", fur: "あう", mean: "to meet", spec: false, eiru: false, group: "godan", h_ph3: "Ends in 'u'", h_ph4: "Regular godan verb." },
+  { kan: "分かる", fur: "わかる", mean: "to understand", spec: false, eiru: false, group: "godan", h_ph3: "wa-ka-ru (Ends in a-ru)", h_ph4: "Since it doesn't end in e/i-ru, it must be Godan." },
+  { kan: "知る", fur: "しる", mean: "to know", spec: false, eiru: true, group: "godan", h_ph3: "sh-i-ru (Ends in i-ru)", h_ph4: "Exception! It ends in ~iru, but it behaves like a Godan verb!" },
+  { kan: "思う", fur: "おもう", mean: "to think", spec: false, eiru: false, group: "godan", h_ph3: "Ends in 'u'", h_ph4: "Regular godan verb." }
+];
+
+const $ = id => document.getElementById(id);
+const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+let order = [], idx = 0, score = 0, streak = 0, missed = [];
+let currentPhase = 1;
+
+function start() {
+  order = shuffle([...VERBS]);
+  idx = 0; score = 0; streak = 0; missed = [];
+  $('results').classList.add('hidden');
+  $('stage').classList.remove('hidden');
+  $('feedback').classList.remove('hidden');
+  renderPhase1();
+}
+
+function updateHeader(mark, promptText) {
+  const it = order[idx];
+  $('progress').textContent = `Verb ${idx+1} of ${order.length}`;
+  $('streak').textContent = streak;
+  $('score').textContent = score;
+  $('stage').dataset.mark = mark;
+  $('verbTarget').textContent = `${it.kan} (${it.fur})`;
+  $('verbPrompt').textContent = promptText;
+  $('feedback').innerHTML = '';
+  $('nextBtn').classList.add('hidden');
+  $('options').innerHTML = '';
+}
+
+function updateRails(p1, p2, p3, p4) {
+  $('rail1').className = p1;
+  $('rail2').className = p2;
+  $('rail3').className = p3;
+  $('rail4').className = p4;
+}
+
+function handleAnswer(isCorrect, btn, correctKey, nextPhaseFn, successMsg, failMsg) {
+  const buttons = $('options').querySelectorAll('button');
+  buttons.forEach(b => {
+    b.disabled = true;
+    if(b.dataset.val === String(correctKey)) b.classList.add('correct');
+  });
+
+  if (isCorrect) {
+    streak++;
+    score += 10 + Math.min(Math.max(streak-1,0), 5) * 2;
+    $('feedback').innerHTML = `<span class="verdict good">Correct!</span> <span class="hint">${successMsg}</span>`;
+  } else {
+    streak = 0;
+    if (!missed.includes(order[idx])) missed.push(order[idx]);
+    btn.classList.add('wrong');
+    $('feedback').innerHTML = `<span class="verdict bad">Not quite.</span> <span class="hint">${failMsg}</span>`;
+  }
+  
+  $('streak').textContent = streak;
+  $('score').textContent = score;
+
+  $('nextBtn').classList.remove('hidden');
+  $('nextBtn').textContent = 'Continue →';
+  $('nextBtn').onclick = nextPhaseFn;
+  $('nextBtn').focus();
+}
+
+/* ================= PHASE 1: MEANING ================= */
+function renderPhase1() {
+  currentPhase = 1;
+  const it = order[idx];
+  updateHeader('意味', 'What is the meaning of this verb?');
+  updateRails('on', '', '', '');
+
+  let others = VERBS.filter(v => v.mean !== it.mean);
+  let wrongOpts = shuffle(others).slice(0, 3).map(v => v.mean);
+  let choices = shuffle([it.mean, ...wrongOpts]);
+
+  choices.forEach(c => {
+    const btn = document.createElement('button');
+    btn.innerHTML = `<b>${c}</b>`;
+    btn.dataset.val = c;
+    btn.onclick = () => handleAnswer(
+      c === it.mean, btn, it.mean, 
+      renderPhase2, 
+      "Nailed the meaning.", 
+      `It means "${it.mean}".`
+    );
+    $('options').appendChild(btn);
+  });
+}
+
+/* ================= PHASE 2: SPECIAL? ================= */
+function renderPhase2() {
+  currentPhase = 2;
+  const it = order[idx];
+  updateHeader('特例', 'Is this a special (irregular) verb?');
+  updateRails('done', 'on', '', '');
+
+  const choices = [
+    { label: "Yes", val: "true", desc: "It conjugates irregularly (suru/kuru)" },
+    { label: "No", val: "false", desc: "It follows standard rules" }
+  ];
+
+  choices.forEach(c => {
+    const btn = document.createElement('button');
+    btn.innerHTML = `<b>${c.label}</b><small>${c.desc}</small>`;
+    btn.dataset.val = c.val;
+    
+    btn.onclick = () => {
+      let isCorrect = (c.val === String(it.spec));
+      let nextStep = it.spec ? nextWord : renderPhase3;
+      handleAnswer(
+        isCorrect, btn, String(it.spec), 
+        nextStep, 
+        it.spec ? it.h_ph2 : "Correct, it's a normal verb.",
+        it.spec ? "Actually, this is one of the irregular verbs!" : "Nope, this one follows standard rules."
+      );
+      if(it.spec) {
+        $('rail3').className = 'done';
+        $('rail4').className = 'done';
+      }
+    };
+    $('options').appendChild(btn);
+  });
+}
+
+/* ================= PHASE 3: ENDING SOUND ================= */
+function renderPhase3() {
+  currentPhase = 3;
+  const it = order[idx];
+  updateHeader('発音', 'Does it end in an ~eる or ~iる sound?');
+  updateRails('done', 'done', 'on', '');
+
+  const choices = [
+    { label: "Yes", val: "true", desc: "Ends in e.g., -eru, -iru" },
+    { label: "No", val: "false", desc: "Ends in -u, -ku, -su, -aru, -oru, etc." }
+  ];
+
+  choices.forEach(c => {
+    const btn = document.createElement('button');
+    btn.innerHTML = `<b>${c.label}</b><small>${c.desc}</small>`;
+    btn.dataset.val = c.val;
+    
+    btn.onclick = () => handleAnswer(
+      (c.val === String(it.eiru)), btn, String(it.eiru), 
+      renderPhase4, 
+      it.h_ph3, 
+      `Sound it out: ${it.fur}. ${it.h_ph3}`
+    );
+    $('options').appendChild(btn);
+  });
+}
+
+/* ================= PHASE 4: CLASSIFICATION ================= */
+function renderPhase4() {
+  currentPhase = 4;
+  const it = order[idx];
+  
+  let promptText = it.eiru 
+    ? "Because it ends in an ~eる or ~iる sound, it is likely a/n:"
+    : "It's not special and doesn't end in ~eる or ~iる. This means it must be a/n:";
+    
+  updateHeader('分類', promptText);
+  updateRails('done', 'done', 'done', 'on');
+
+  const choices = [
+    { label: "Ichidan", val: "ichidan", desc: "One-step (ru-verb)" },
+    { label: "Godan", val: "godan", desc: "Five-step (u-verb)" }
+  ];
+
+  choices.forEach(c => {
+    const btn = document.createElement('button');
+    btn.innerHTML = `<b>${c.label}</b><small>${c.desc}</small>`;
+    btn.dataset.val = c.val;
+    
+    btn.onclick = () => handleAnswer(
+      (c.val === it.group), btn, it.group, 
+      nextWord, 
+      it.h_ph4, 
+      it.h_ph4
+    );
+    $('options').appendChild(btn);
+  });
+}
+
+function nextWord() {
+  idx++;
+  if(idx >= order.length) finish();
+  else renderPhase1();
+}
+
+/* ================= RESULTS ================= */
+function finish() {
+  $('stage').classList.add('hidden');
+  $('options').classList.add('hidden');
+  $('feedback').classList.add('hidden');
+  $('nextBtn').classList.add('hidden');
+  $('progress').textContent = 'Finished';
+  updateRails('done', 'done', 'done', 'done');
+
+  $('finalScore').textContent = `${score} pts`;
+  const pct = (order.length - missed.length) / order.length;
+  let msg = pct === 1 ? 'Flawless logic! Verb master.'
+          : pct >= 0.8 ? 'Excellent classification skills.'
+          : pct >= 0.5 ? 'Good start. Watch out for those exceptions!'
+          : 'Keep practicing your verb groups!';
+  $('finalMsg').textContent = msg;
+
+  let best = 0;
+  try {
+    best = parseInt(localStorage.getItem('verb-drill-best') || '0', 10);
+    if(score > best){ best = score; localStorage.setItem('verb-drill-best', String(best)); }
+  } catch(e){}
+  $('bestScore').textContent = best ? `Best score: ${best} pts` : '';
+
+  const list = $('missList');
+  list.innerHTML = '';
+  missed.forEach(it => {
+    const li = document.createElement('li');
+    li.innerHTML = `<div class="ja">${it.kan} (${it.fur})</div><div class="en">${it.mean} — ${it.group.charAt(0).toUpperCase() + it.group.slice(1)}</div>`;
+    list.appendChild(li);
+  });
+  
+  $('results').classList.remove('hidden');
+  $('againBtn').focus();
+}
+
+$('againBtn').onclick = start;
+start();
+</script>
+</body>
+</html>
