@@ -272,6 +272,8 @@ const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.ra
 let order = [], idx = 0, score = 0, streak = 0, missed = [];
 let currentPhase = 1;
 
+const GROUP_LABEL = { ichidan: "Ichidan 一段", godan: "Godan 五段", irregular: "Irregular 不規則" };
+
 function start() {
   order = shuffle([...VERBS]);
   idx = 0; score = 0; streak = 0; missed = [];
@@ -428,8 +430,8 @@ function renderPhase4() {
   updateRails('done', 'done', 'done', 'on');
 
   const choices = [
-    { label: "Ichidan", val: "ichidan", desc: "One-step (ru-verb)" },
-    { label: "Godan", val: "godan", desc: "Five-step (u-verb)" }
+    { label: "Ichidan 一段", val: "ichidan", desc: "One stem — the base never changes" },
+    { label: "Godan 五段", val: "godan", desc: "Five stems — the base shifts across the vowel row" }
   ];
 
   choices.forEach(c => {
@@ -481,7 +483,7 @@ function finish() {
   list.innerHTML = '';
   missed.forEach(it => {
     const li = document.createElement('li');
-    li.innerHTML = `<div class="ja">${it.kan} (${it.fur})</div><div class="en">${it.mean} — ${it.group.charAt(0).toUpperCase() + it.group.slice(1)}</div>`;
+    li.innerHTML = `<div class="ja">${it.kan} (${it.fur})</div><div class="en">${it.mean} — ${GROUP_LABEL[it.group]}</div>`;
     list.appendChild(li);
   });
   
